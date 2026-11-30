@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Before — DM to book (sample mock)</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body { background: #e8e2d6; color: #1c1c1c; font: 15px/1.45 Geist, system-ui, sans-serif; }
+    .slide-label {
+      background: #1c1c1c; color: #f4efe6; text-align: center;
+      font: 12px/1 "Geist Mono", monospace; letter-spacing: .14em;
+      text-transform: uppercase; padding: 10px 16px;
+    }
+    .phone {
+      max-width: 520px; margin: 28px auto 16px; background: #fff;
+      border: 1px solid #d9d1c4; border-radius: 36px;
+      box-shadow: 0 18px 30px -18px rgba(28,28,28,.4);
+      overflow: hidden;
+    }
+    .ig-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px 8px; font-weight: 600; }
+    .ig-top span { font-size: 16px; }
+    .profile { padding: 8px 16px 16px; }
+    .row { display: flex; gap: 16px; align-items: center; }
+    .ava {
+      width: 78px; height: 78px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f3d9c8, #c9897a 55%, #7a4a40);
+      border: 2px solid #efefef; flex: none;
+    }
+    .stats { display: flex; justify-content: space-around; flex: 1; text-align: center; }
+    .stats b { display: block; font-size: 16px; }
+    .stats span { font-size: 11px; color: #666; }
+    .name { margin-top: 12px; font-weight: 600; }
+    .bio { color: #333; margin-top: 2px; }
+    .bio em { font-style: normal; font-weight: 600; }
+    .actions { display: flex; gap: 8px; margin-top: 12px; }
+    .actions button {
+      flex: 1; border: 1px solid #dbdbdb; background: #efefef;
+      border-radius: 8px; padding: 7px; font: 500 13px Geist, system-ui, sans-serif;
+    }
+    .highlights { display: flex; gap: 14px; padding: 8px 16px 16px; overflow: hidden; }
+    .hl { width: 64px; text-align: center; font-size: 11px; color: #444; }
+    .hl i {
+      display: block; width: 58px; height: 58px; border-radius: 50%;
+      border: 1px solid #dbdbdb; margin: 0 auto 6px;
+      background: #f4f4f4; display: grid; place-items: center;
+      font: 11px/1 "Geist Mono", monospace; color: #888;
+    }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 1px solid #efefef; }
+    .tabs div { text-align: center; padding: 10px 0; font-size: 12px; color: #999; border-bottom: 1px solid #efefef; }
+    .tabs div.on { color: #111; border-bottom: 1px solid #111; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; }
+    .grid div { aspect-ratio: 1; background: #eee; }
+    .grid div:nth-child(1) { background: #ead9cf; }
+    .grid div:nth-child(2) { background: #d9cfc4; }
+    .grid div:nth-child(3) { background: #e7cfc0; }
+    .grid div:nth-child(4) { background: #cbb; }
+    .grid div:nth-child(5) { background: #e4d5c8; }
+    .grid div:nth-child(6) { background: #d8c4b8; }
+    .buried {
+      margin: 0 16px 20px; padding: 14px 14px 16px;
+      border: 1px dashed #d0c8bc; border-radius: 10px; background: #faf7f2;
+    }
+    .buried .kicker { font: 10px/1 "Geist Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: #99887c; }
+    .buried h2 { font-size: 13px; font-weight: 600; margin: 6px 0 8px; color: #666; }
+    .buried p { font-size: 12px; color: #7a726a; line-height: 1.5; }
+    .caption { max-width: 520px; margin: 0 auto 24px; padding: 0 16px; text-align: center; color: #5c534c; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="slide-label">Before · sample mock · not a real account</div>
+  <div class="phone">
+    <div class="ig-top"><span>prairiepetal.sample</span><span>···</span></div>
+    <div class="profile">
+      <div class="row">
+        <div class="ava" aria-hidden="true"></div>
+        <div class="stats">
+          <div><b>184</b><span>posts</span></div>
+          <div><b>2,104</b><span>followers</span></div>
+          <div><b>312</b><span>following</span></div>
+        </div>
+      </div>
+      <div class="name">Prairie Petal</div>
+      <div class="bio">Nails in Red Deer 💅<br><em>DM to book</em></div>
+      <div class="actions"><button type="button">Follow</button><button type="button">Message</button></div>
+    </div>
+    <div class="highlights">
+      <div class="hl"><i>New</i>New sets</div>
+      <div class="hl"><i>Hrs</i>Hours</div>
+      <div class="hl"><i>FAQ</i>FAQ</div>
+      <div class="hl"><i>$</i>Menu</div>
+    </div>
+    <div class="tabs"><div class="on">Posts</div><div>Reels</div><div>Tagged</div></div>
+    <div class="grid">
+      <div></div><div></div><div></div>
+      <div></div><div></div><div></div>
+    </div>
+    <div class="buried">
+      <div class="kicker">Instagram highlight · Menu</div>
+      <h2>Prices are in here, if you tap far enough</h2>
+      <p>Classic manicure $45 · Gel $60 · Gel-X $85 · Pedicure $65 · Gel pedi $75 · Art from $15 · Kids $30. Most people never find this list. They just send a DM and wait.</p>
+    </div>
+  </div>
+  <p class="caption">A familiar setup: “DM to book,” and the price list buried in a highlight. This is a mock for a made-up studio, used only to compare with the sample site.</p>
+</body>
+</html>

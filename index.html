@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prairie Petal Nail Studio — SAMPLE site, Red Deer</title>
+  <meta name="description" content="A labelled sample booking site for a made-up nail studio in Red Deer, Alberta. Spec work, not a real business.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f3efe6;
+      --paper-2: #efe8da;
+      --ink: #2a211c;
+      --mute: #6f645b;
+      --line: #ddd2c4;
+      --card: #fbf7f0;
+      --rose: #a34b3d;
+      --gold: #b0894c;
+      --hatched: repeating-linear-gradient(135deg, #e7dfd2 0 1px, transparent 1px 10px), var(--paper);
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.55 Geist, system-ui, sans-serif;
+    }
+    a { color: inherit; }
+    .serif { font-family: Fraunces, "Times New Roman", serif; font-weight: 400; }
+    .mono { font-family: "Geist Mono", ui-monospace, monospace; }
+    .lbl {
+      font: 11px/1 "Geist Mono", ui-monospace, monospace;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    /* Stage chrome is flat. No shadow. */
+    .sample-bar {
+      background: var(--ink);
+      color: var(--paper);
+      text-align: center;
+      font: 12px/1.4 "Geist Mono", ui-monospace, monospace;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 10px 16px;
+    }
+    .sample-bar strong { letter-spacing: .14em; }
+
+    /* Gift card banner — the thing Saturday's post screenshots */
+    .gift-banner {
+      border-bottom: 1px solid var(--line);
+      background: var(--paper-2);
+    }
+    .gift-banner .inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 24px;
+      padding: 16px 0;
+    }
+    .gift-banner p {
+      font-family: Fraunces, serif;
+      font-size: clamp(22px, 4.4vw, 32px);
+      line-height: 1.15;
+      max-width: 18em;
+    }
+    .gift-banner p em { font-style: italic; color: var(--rose); }
+
+    .btn {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--paper);
+      text-decoration: none;
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font: 500 14px/1 Geist, system-ui, sans-serif;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--rose);
+      transition: transform .08s, box-shadow .08s;
+    }
+    .btn:active { transform: translateY(3px); box-shadow: 0 0 0 var(--rose); }
+    .btn.ghost {
+      background: transparent;
+      color: var(--ink);
+      box-shadow: none;
+      border: 1px solid var(--ink);
+      padding: 11px 17px;
+    }
+    .btn.row {
+      padding: 8px 14px;
+      font-size: 13px;
+      box-shadow: 0 2px 0 var(--rose);
+      white-space: nowrap;
+    }
+    .btn.row:active { box-shadow: 0 0 0 var(--rose); }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    nav .brand { font-size: 26px; line-height: 1; white-space: nowrap; }
+    nav .links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin-left: auto; }
+    nav .links a { text-decoration: none; font-size: 14px; color: var(--mute); }
+    nav .links a:hover { color: var(--ink); }
+    @media (max-width: 700px) {
+      nav { display: grid; grid-template-columns: 1fr auto; gap: 10px 16px; align-items: center; }
+      nav .brand { grid-column: 1; grid-row: 1; }
+      nav > .btn { grid-column: 2; grid-row: 1; justify-self: end; }
+      nav .links { margin-left: 0; grid-column: 1 / -1; grid-row: 2; gap: 16px; }
+    }
+
+    .hero { padding: 48px 0 28px; display: grid; gap: 36px; }
+    .hero h1 {
+      font-size: clamp(46px, 10vw, 92px);
+      line-height: .95;
+      margin: 14px 0 20px;
+    }
+    .hero h1 em { font-style: italic; color: var(--rose); }
+    .u {
+      background: no-repeat 0 100% / 100% 8px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5 Q50 1 100 4 T198 3' stroke='%23a34b3d' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+      padding-bottom: 6px;
+    }
+    .hero .lede { max-width: 34em; color: var(--mute); font-size: 17px; }
+    .hero .actions { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .stage {
+      background: var(--hatched);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 48px 18px;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Object: a physical gift card on the stage */
+    .gcard {
+      width: min(420px, 100%);
+      background: var(--card);
+      border-radius: 28px;
+      border: 1px solid #d8cdbf;
+      box-shadow: 0 18px 30px -18px rgba(42, 33, 28, .38);
+      position: relative;
+      overflow: hidden;
+    }
+    .gcard .face { padding: 26px 26px 22px; }
+    .gcard .stamp {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      color: var(--rose);
+      font-family: Fraunces, serif;
+      font-style: italic;
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+    .gcard h3 { font-size: 34px; line-height: 1; }
+    .gcard .amount {
+      font-family: "Geist Mono", monospace;
+      font-size: 13px;
+      color: var(--gold);
+      margin-top: 8px;
+    }
+    .gcard .stub {
+      border-top: 1.5px dashed var(--line);
+      padding: 14px 26px 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--mute);
+      background: #f6f0e6;
+    }
+    .gcard .stub b {
+      display: block;
+      font: 400 13px/1.3 Fraunces, serif;
+      color: var(--ink);
+      margin-top: 3px;
+    }
+    .gcard:before {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 7px;
+      background: linear-gradient(90deg, var(--rose), var(--gold));
+    }
+
+    section { padding: 64px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: clamp(34px, 6.5vw, 56px); line-height: 1; margin: 10px 0 28px; }
+    h2 em { font-style: italic; color: var(--rose); }
+
+    .svc { list-style: none; padding: 0; }
+    .svc li {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 8px 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .svc b { font-family: Fraunces, serif; font-weight: 400; font-size: 26px; grid-column: 1; }
+    .svc span { color: var(--mute); font-size: 14px; grid-column: 1; }
+    .svc .price {
+      font: 13px/1 "Geist Mono", monospace;
+      color: var(--ink);
+      grid-row: 1 / span 2;
+      grid-column: 2;
+      align-self: center;
+    }
+    .svc .btn { grid-row: 1 / span 2; grid-column: 3; }
+
+    .grid2 { display: grid; gap: 36px; }
+    .note {
+      font-size: 13px;
+      color: var(--mute);
+      border-left: 2px solid var(--rose);
+      padding-left: 12px;
+    }
+
+    /* Object: waitlist ticket */
+    .ticket {
+      background: var(--card);
+      border: 1px solid #d8cdbf;
+      border-radius: 28px;
+      box-shadow: 0 18px 30px -18px rgba(42, 33, 28, .38);
+      padding: 28px 26px 24px;
+      position: relative;
+    }
+    .ticket .punch {
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      margin-bottom: 16px;
+    }
+    form { display: grid; gap: 12px; margin-top: 16px; }
+    label .lbl { display: block; margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 11px 12px;
+      font: 15px/1.3 Geist, system-ui, sans-serif;
+      color: var(--ink);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--rose);
+    }
+    .amounts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .amounts button {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font: 13px/1 "Geist Mono", monospace;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .amounts button[aria-pressed="true"] {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .policy { max-width: 40em; }
+    .policy p { margin: 0 0 14px; color: var(--mute); }
+    .policy p strong { color: var(--ink); font-weight: 500; }
+
+    table { border-collapse: collapse; width: 100%; }
+    td { padding: 9px 0; border-bottom: 1px solid var(--line); }
+    td:last-child { text-align: right; font-family: "Geist Mono", monospace; font-size: 14px; }
+
+    footer {
+      padding: 36px 0 56px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--mute);
+      text-align: center;
+    }
+    footer a { color: var(--ink); }
+
+    dialog {
+      border: 1px solid #d8cdbf;
+      border-radius: 28px;
+      padding: 0;
+      background: var(--card);
+      width: min(440px, calc(100% - 32px));
+      box-shadow: 0 18px 30px -18px rgba(42, 33, 28, .38);
+    }
+    dialog::backdrop { background: rgba(42, 33, 28, .35); }
+    dialog .box { padding: 28px 26px; }
+    dialog h3 { font-size: 32px; line-height: 1; margin: 8px 0 12px; }
+
+    .toast {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .toast.show { display: block; }
+
+    @media (min-width: 820px) {
+      .hero { grid-template-columns: 1.15fr 1fr; align-items: center; padding: 80px 0 56px; }
+      .grid2 { grid-template-columns: 1fr 1fr; align-items: start; }
+    }
+    @media (max-width: 560px) {
+      .svc li { grid-template-columns: 1fr auto; }
+      .svc .price { grid-row: 1; grid-column: 2; }
+      .svc .btn { grid-row: 2; grid-column: 2; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sample-bar"><strong>Sample / spec work</strong> · not a real business · no real bookings or payments</div>
+
+  <div class="gift-banner" id="gift-banner">
+    <div class="wrap inner">
+      <p class="serif">Out of time? <em>Send a gift card</em> by email tonight.</p>
+      <a class="btn" href="#gift">Send a sample gift card</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <nav>
+      <span class="serif brand">Prairie Petal</span>
+      <div class="links">
+        <a href="#services">Services</a>
+        <a href="#waitlist">Waitlist</a>
+        <a href="#policy">Cancellation</a>
+      </div>
+      <a class="btn" href="#services">Book</a>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <div class="lbl">Sample nail studio · Red Deer, Alberta</div>
+        <h1 class="serif">Prairie <em>Petal</em><br><span class="u">Nail Studio</span></h1>
+        <p class="lede">A made-up studio built to show what a simple booking site can look like: a gift card on the first screen, a price on every service, and a Book button on every row.</p>
+        <p class="hero actions">
+          <a class="btn" href="#services">See the menu</a>
+          <a class="btn ghost" href="#gift">Gift cards</a>
+        </p>
+      </div>
+      <div class="stage">
+        <div class="gcard" aria-hidden="true">
+          <div class="face">
+            <div class="stamp">Pp</div>
+            <div class="lbl">Gift card</div>
+            <h3 class="serif">For tonight's last-minute plan.</h3>
+            <p class="amount">Delivered by email · any amount</p>
+          </div>
+          <div class="stub">
+            <div>To<b>Someone kind</b></div>
+            <div>From<b>You</b></div>
+            <div>Amount<b>$75</b></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="services">
+      <div class="lbl">Service menu · sample prices</div>
+      <h2 class="serif">What we <em>offer</em></h2>
+      <ul class="svc">
+        <li>
+          <b>Classic manicure</b>
+          <span>Shape, cuticle care, lotion, and polish. About 45 minutes.</span>
+          <i class="price">$45</i>
+          <button class="btn row" type="button" data-book="Classic manicure">Book</button>
+        </li>
+        <li>
+          <b>Gel manicure</b>
+          <span>Longer-wear gel colour. About 60 minutes.</span>
+          <i class="price">$60</i>
+          <button class="btn row" type="button" data-book="Gel manicure">Book</button>
+        </li>
+        <li>
+          <b>Gel-X full set</b>
+          <span>Extensions and colour, shaped to you. About 90 minutes.</span>
+          <i class="price">$85</i>
+          <button class="btn row" type="button" data-book="Gel-X full set">Book</button>
+        </li>
+        <li>
+          <b>Classic pedicure</b>
+          <span>Soak, shape, and polish. About 50 minutes.</span>
+          <i class="price">$65</i>
+          <button class="btn row" type="button" data-book="Classic pedicure">Book</button>
+        </li>
+        <li>
+          <b>Gel pedicure</b>
+          <span>Gel colour on toes. About 70 minutes.</span>
+          <i class="price">$75</i>
+          <button class="btn row" type="button" data-book="Gel pedicure">Book</button>
+        </li>
+        <li>
+          <b>Nail art add-on</b>
+          <span>Simple detail on a few nails, added to a manicure or set.</span>
+          <i class="price">from $15</i>
+          <button class="btn row" type="button" data-book="Nail art add-on">Book</button>
+        </li>
+        <li>
+          <b>Kids manicure</b>
+          <span>A shorter, gentle polish for children. About 30 minutes.</span>
+          <i class="price">$30</i>
+          <button class="btn row" type="button" data-book="Kids manicure">Book</button>
+        </li>
+      </ul>
+      <p class="note" style="margin-top:22px">Sample menu and sample prices only. Nothing here can be booked, and no payment is taken.</p>
+    </section>
+
+    <section id="gift" class="grid2">
+      <div>
+        <div class="lbl">Gift cards</div>
+        <h2 class="serif">Out of time? <em>Send it tonight.</em></h2>
+        <p class="note">A last-minute gift card can go out by email the same evening. This form is a demo. It does not send a card, charge a card, or keep your details.</p>
+      </div>
+      <div class="ticket">
+        <div class="punch"></div>
+        <div class="lbl">Sample gift card</div>
+        <h3 class="serif" style="font-size:32px;line-height:1;margin:8px 0 4px">Any amount, by email.</h3>
+        <form id="gift-form" action="#" method="dialog">
+          <div>
+            <div class="lbl" style="margin-bottom:8px">Amount</div>
+            <div class="amounts" id="amounts">
+              <button type="button" data-amt="50" aria-pressed="false">$50</button>
+              <button type="button" data-amt="75" aria-pressed="true">$75</button>
+              <button type="button" data-amt="100" aria-pressed="false">$100</button>
+              <button type="button" data-amt="other" aria-pressed="false">Other</button>
+            </div>
+          </div>
+          <label><span class="lbl">Their email (demo)</span><input type="email" name="to" autocomplete="off" placeholder="friend@example.com"></label>
+          <label><span class="lbl">A short note (optional)</span><input type="text" name="note" autocomplete="off" placeholder="Happy holidays"></label>
+          <button class="btn" type="submit">Send a sample card</button>
+          <p class="toast" id="gift-toast" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="waitlist" class="grid2">
+      <div>
+        <div class="lbl">Waitlist</div>
+        <h2 class="serif">If the time you want <em>is full</em></h2>
+        <p class="note">When someone cancels, the waitlist can fill that spot without a scramble of texts. This sign-up is a demo. Nothing is stored or emailed.</p>
+      </div>
+      <div class="ticket">
+        <div class="punch"></div>
+        <div class="lbl">Waitlist ticket · sample</div>
+        <h3 class="serif" style="font-size:32px;line-height:1;margin:8px 0 4px">Hold a place, just in case.</h3>
+        <form id="wait-form" action="#" method="dialog">
+          <label><span class="lbl">Name (demo)</span><input type="text" name="name" autocomplete="off" placeholder="Your name"></label>
+          <label><span class="lbl">Email or phone (demo)</span><input type="text" name="contact" autocomplete="off" placeholder="Not saved"></label>
+          <label><span class="lbl">Service</span>
+            <select name="service">
+              <option>Gel manicure</option>
+              <option>Gel-X full set</option>
+              <option>Classic pedicure</option>
+              <option>Gel pedicure</option>
+              <option>Any opening</option>
+            </select>
+          </label>
+          <button class="btn" type="submit">Join the sample waitlist</button>
+          <p class="toast" id="wait-toast" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="policy" class="grid2">
+      <div>
+        <div class="lbl">Cancellation policy</div>
+        <h2 class="serif">In plain <em>words</em></h2>
+      </div>
+      <div class="policy">
+        <p><strong>Please give 24 hours' notice</strong> if you need to move or cancel. That gives us a fair chance to offer the time to someone on the waitlist.</p>
+        <p><strong>If you cancel with less than 24 hours,</strong> or you do not show up, the deposit is kept. We do not keep the rest of the service price.</p>
+        <p><strong>If you are more than 15 minutes late,</strong> we may need to shorten the service so the next person is not kept waiting. If there is not enough time left, we may need to reschedule.</p>
+        <p>This is sample policy text for a made-up studio. A real studio would put the same words on the booking page and in the confirmation message.</p>
+      </div>
+    </section>
+
+    <section id="visit" class="grid2">
+      <div>
+        <div class="lbl">Visit · sample hours</div>
+        <h2 class="serif">Red Deer, <em>Alberta</em></h2>
+        <p class="note">No street address on purpose. This is not a real studio and should not show up as one.</p>
+      </div>
+      <table>
+        <tr><td>Monday</td><td>Closed</td></tr>
+        <tr><td>Tuesday</td><td>10:00 – 6:00</td></tr>
+        <tr><td>Wednesday</td><td>10:00 – 6:00</td></tr>
+        <tr><td>Thursday</td><td>10:00 – 6:00</td></tr>
+        <tr><td>Friday</td><td>10:00 – 6:00</td></tr>
+        <tr><td>Saturday</td><td>10:00 – 4:00</td></tr>
+        <tr><td>Sunday</td><td>Closed</td></tr>
+      </table>
+    </section>
+
+    <footer>
+      <p><strong>SAMPLE / spec work.</strong> Prairie Petal Nail Studio is a made-up name, used only to show a booking-site idea. It is not a real business, and this page does not take bookings, payments, or personal information.</p>
+      <p style="margin-top:10px">A sample concept by <a href="https://shapedsi.ca">ShapedSI</a> · shapedsi.ca</p>
+    </footer>
+  </div>
+
+  <dialog id="book-dialog">
+    <div class="box">
+      <div class="lbl">Sample booking</div>
+      <h3 class="serif" id="book-title">Nothing was booked.</h3>
+      <p style="color:var(--mute);margin-bottom:20px">This is a demo button on a sample site. No appointment was made, and nothing you typed would be saved.</p>
+      <form method="dialog"><button class="btn" value="close">Back to the menu</button></form>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const demoMsg = "This is a sample form. Nothing was sent or saved.";
+      function demoSubmit(form, toast) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          toast.textContent = demoMsg;
+          toast.classList.add("show");
+          form.reset();
+        });
+      }
+      demoSubmit(document.getElementById("gift-form"), document.getElementById("gift-toast"));
+      demoSubmit(document.getElementById("wait-form"), document.getElementById("wait-toast"));
+
+      const amounts = document.getElementById("amounts");
+      amounts.addEventListener("click", function (e) {
+        const btn = e.target.closest("button[data-amt]");
+        if (!btn) return;
+        amounts.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+        btn.setAttribute("aria-pressed", "true");
+      });
+
+      const dialog = document.getElementById("book-dialog");
+      const title = document.getElementById("book-title");
+      document.querySelectorAll("[data-book]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          title.textContent = btn.getAttribute("data-book") + " — sample only.";
+          dialog.showModal();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
